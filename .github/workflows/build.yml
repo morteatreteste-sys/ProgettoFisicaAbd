@@ -1,0 +1,19 @@
+name: Build exe Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pyinstaller
+      - run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name SpazioDiFrenata --icon icona.ico --add-data "icona.ico;." app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpazioDiFrenata-windows
+          path: dist/SpazioDiFrenata.exe

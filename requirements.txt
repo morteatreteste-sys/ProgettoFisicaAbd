@@ -1,0 +1,3 @@
+# L'app NON ha dipendenze a runtime (solo libreria standard: tkinter).
+# Serve solo per creare l'eseguibile:
+pyinstaller>=6.0
