@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -17,3 +19,15 @@ jobs:
         with:
           name: SpazioDiFrenata-windows
           path: dist/SpazioDiFrenata.exe
+      - name: Pubblica l'exe sul ramo exe-build
+        shell: bash
+        run: |
+          mkdir out && cp dist/SpazioDiFrenata.exe out/
+          cd out
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git checkout -q -b exe-build
+          git add .
+          git commit -q -m "exe Windows"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" exe-build
